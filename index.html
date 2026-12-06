@@ -3,29 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sutriadi Web — Portofolio & Jasa Pembuatan Aplikasi</title>
-  <meta name="description" content="Daftar aplikasi dan portofolio karya Sutriadi. Terima pesanan pembuatan aplikasi web dan sistem informasi sesuai kebutuhan Anda.">
-  <meta property="og:title" content="Sutriadi Web — Portofolio & Jasa Pembuatan Aplikasi">
-  <meta property="og:description" content="Daftar aplikasi dan portofolio karya Sutriadi. Terima pesanan pembuatan aplikasi.">
+  <title data-i18n="meta.title">Sutriadi Web — Portofolio & Jasa Pembuatan Aplikasi</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="Daftar aplikasi dan portofolio karya Sutriadi. Terima pesanan pembuatan aplikasi web dan sistem informasi sesuai kebutuhan Anda.">
+  <meta property="og:title" data-i18n-attr="content:meta.title" content="Sutriadi Web — Portofolio & Jasa Pembuatan Aplikasi">
+  <meta property="og:description" data-i18n-attr="content:meta.ogDescription" content="Daftar aplikasi dan portofolio karya Sutriadi. Terima pesanan pembuatan aplikasi.">
   <meta property="og:image" content="https://sutriadi.com/assets/sutriadi-banner.png">
   <meta property="og:url" content="https://sutriadi.com/">
-  <link rel="icon" type="image/png" href="assets/sutriadi.png?v=20261206031659">
+  <link rel="alternate" hreflang="id" href="https://sutriadi.com/">
+  <link rel="alternate" hreflang="en" href="https://sutriadi.com/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://sutriadi.com/">
+  <script>
+    /* Hindari kilatan teks Indonesia sebelum terjemahan dimuat (otomatis tampil lagi setelah 1,5 detik) */
+    (function () {
+      var l = (location.search.match(/[?&]lang=(id|en)\b/) || [])[1], s = null;
+      try { s = localStorage.getItem("lang"); } catch (e) {}
+      l = l || s || ((navigator.language || "id").slice(0, 2) === "id" ? "id" : "en");
+      if (l !== "id") { document.documentElement.classList.add("i18n-wait"); setTimeout(function () { document.documentElement.classList.remove("i18n-wait"); }, 1500); }
+    })();
+  </script>
+  <link rel="icon" type="image/png" href="assets/sutriadi.png?v=20261206032129">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Merriweather+Sans:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/fontawesome/css/all.min.css?v=20261206031659">
-  <link rel="stylesheet" href="style.css?v=20261206031659">
+  <link rel="stylesheet" href="assets/fontawesome/css/all.min.css?v=20261206032129">
+  <link rel="stylesheet" href="style.css?v=20261206032129">
 </head>
 <body>
   <header class="nav">
     <div class="wrap nav-in">
-      <a href="#top" class="brand" aria-label="Sutriadi Web"><img src="assets/sutriadi.png?v=20261206031659" alt="" width="36" height="36"><span class="brand-text">Sutriadi <span class="w">Web</span></span></a>
-      <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+      <a href="#top" class="brand" aria-label="Sutriadi Web"><img src="assets/sutriadi.png?v=20261206032129" alt="" width="36" height="36"><span class="brand-text">Sutriadi <span class="w">Web</span></span></a>
+      <button class="nav-toggle" data-i18n-attr="aria-label:nav.menu" aria-label="Menu" aria-expanded="false">☰</button>
       <nav id="menu">
-        <a href="#aplikasi">Aplikasi</a>
-        <a href="#layanan">Layanan</a>
-        <a href="#proses">Proses</a>
-        <a href="#pesan" class="btn btn-sm">Pesan Aplikasi</a>
+        <a href="#aplikasi" data-i18n="nav.apps">Aplikasi</a>
+        <a href="#layanan" data-i18n="nav.services">Layanan</a>
+        <a href="#proses" data-i18n="nav.process">Proses</a>
+        <a href="#pesan" class="btn btn-sm" data-i18n="nav.order">Pesan Aplikasi</a>
+        <div class="lang" role="group" aria-label="Bahasa" data-i18n-attr="aria-label:nav.language">
+          <button type="button" data-lang="id" lang="id" aria-pressed="true">ID</button>
+          <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+        </div>
       </nav>
     </div>
   </header>
@@ -34,54 +50,54 @@
     <section class="hero">
       <div class="wrap hero-in">
         <div>
-          <p class="eyebrow">Portofolio & Jasa Pengembangan Aplikasi</p>
-          <h1>Aplikasi yang <span class="hl">dibuat rapi</span>, dipakai nyaman, dan siap berkembang.</h1>
-          <p class="lead">Kami membangun aplikasi web dan sistem informasi sesuai kebutuhan. Lihat karya yang sudah ada, atau ceritakan ide Anda dan kita wujudkan bersama.</p>
+          <p class="eyebrow" data-i18n="hero.eyebrow">Portofolio & Jasa Pengembangan Aplikasi</p>
+          <h1><span data-i18n="hero.t1">Aplikasi yang </span><span class="hl" data-i18n="hero.hl">dibuat rapi</span><span data-i18n="hero.t2">, dipakai nyaman, dan siap berkembang.</span></h1>
+          <p class="lead" data-i18n="hero.lead">Kami membangun aplikasi web dan sistem informasi sesuai kebutuhan. Lihat karya yang sudah ada, atau ceritakan ide Anda dan kita wujudkan bersama.</p>
           <div class="cta">
-            <a href="#aplikasi" class="btn">Lihat Aplikasi</a>
-            <a href="#pesan" class="btn btn-ghost">Pesan Aplikasi</a>
+            <a href="#aplikasi" class="btn" data-i18n="hero.ctaApps">Lihat Aplikasi</a>
+            <a href="#pesan" class="btn btn-ghost" data-i18n="hero.ctaOrder">Pesan Aplikasi</a>
           </div>
           <dl class="stats">
-            <div><dt id="stat-apps">0</dt><dd>Aplikasi</dd></div>
-            <div><dt id="stat-live">0</dt><dd>Sudah live</dd></div>
-            <div><dt>1:1</dt><dd>Komunikasi langsung</dd></div>
+            <div><dt id="stat-apps">0</dt><dd data-i18n="stats.apps">Aplikasi</dd></div>
+            <div><dt id="stat-live">0</dt><dd data-i18n="stats.live">Sudah live</dd></div>
+            <div><dt>1:1</dt><dd data-i18n="stats.direct">Komunikasi langsung</dd></div>
           </dl>
         </div>
-        <div class="hero-logo"><img src="assets/sutriadi.png?v=20261206031659" alt="Logo Sutriadi" width="140" height="140"></div>
+        <div class="hero-logo"><img src="assets/sutriadi.png?v=20261206032129" alt="Logo Sutriadi" data-i18n-attr="alt:hero.logoAlt" width="140" height="140"></div>
       </div>
     </section>
 
     <section id="aplikasi" class="section">
       <div class="wrap">
-        <h2>Daftar Aplikasi</h2>
-        <p class="sub">Beberapa aplikasi yang sudah kami kerjakan. Gunakan filter untuk menyaring berdasarkan kategori.</p>
-        <div class="filters" id="filters" role="group" aria-label="Filter kategori"></div>
+        <h2 data-i18n="apps.title">Daftar Aplikasi</h2>
+        <p class="sub" data-i18n="apps.sub">Beberapa aplikasi yang sudah kami kerjakan. Gunakan filter untuk menyaring berdasarkan kategori.</p>
+        <div class="filters" id="filters" role="group" aria-label="Filter kategori" data-i18n-attr="aria-label:apps.filterLabel"></div>
         <div class="grid" id="grid"></div>
-        <p class="empty" id="empty" hidden>Belum ada aplikasi di kategori ini.</p>
+        <p class="empty" id="empty" data-i18n="apps.empty" hidden>Belum ada aplikasi di kategori ini.</p>
       </div>
     </section>
 
     <section id="layanan" class="section alt">
       <div class="wrap">
-        <h2>Layanan</h2>
-        <p class="sub">Dari ide sampai aplikasi berjalan.</p>
+        <h2 data-i18n="services.title">Layanan</h2>
+        <p class="sub" data-i18n="services.sub">Dari ide sampai aplikasi berjalan.</p>
         <div class="cards">
-          <article class="card"><h3>Aplikasi Web Custom</h3><p>Aplikasi dibuat khusus untuk alur kerja Anda: dashboard, pencatatan, pelaporan, hingga integrasi.</p></article>
-          <article class="card"><h3>Sistem Informasi</h3><p>Sistem untuk instansi, sekolah, usaha, atau komunitas dengan manajemen pengguna dan hak akses.</p></article>
-          <article class="card"><h3>Website & Landing Page</h3><p>Website profil dan halaman promosi yang cepat, responsif, dan mudah ditemukan di mesin pencari.</p></article>
-          <article class="card"><h3>Perawatan & Pengembangan</h3><p>Perbaikan bug, penambahan fitur, dan pendampingan setelah aplikasi dipakai.</p></article>
+          <article class="card"><h3 data-i18n="services.c1.t">Aplikasi Web Custom</h3><p data-i18n="services.c1.d">Aplikasi dibuat khusus untuk alur kerja Anda: dashboard, pencatatan, pelaporan, hingga integrasi.</p></article>
+          <article class="card"><h3 data-i18n="services.c2.t">Sistem Informasi</h3><p data-i18n="services.c2.d">Sistem untuk instansi, sekolah, usaha, atau komunitas dengan manajemen pengguna dan hak akses.</p></article>
+          <article class="card"><h3 data-i18n="services.c3.t">Website & Landing Page</h3><p data-i18n="services.c3.d">Website profil dan halaman promosi yang cepat, responsif, dan mudah ditemukan di mesin pencari.</p></article>
+          <article class="card"><h3 data-i18n="services.c4.t">Perawatan & Pengembangan</h3><p data-i18n="services.c4.d">Perbaikan bug, penambahan fitur, dan pendampingan setelah aplikasi dipakai.</p></article>
         </div>
       </div>
     </section>
 
     <section id="proses" class="section">
       <div class="wrap">
-        <h2>Cara Pemesanan</h2>
+        <h2 data-i18n="process.title">Cara Pemesanan</h2>
         <ol class="steps">
-          <li><strong>Konsultasi</strong><span>Ceritakan kebutuhan dan target Anda. Gratis.</span></li>
-          <li><strong>Penawaran</strong><span>Ruang lingkup, estimasi waktu, dan biaya yang jelas.</span></li>
-          <li><strong>Pengembangan</strong><span>Dikerjakan bertahap dengan demo berkala.</span></li>
-          <li><strong>Peluncuran</strong><span>Aplikasi online, disertai serah terima dan panduan.</span></li>
+          <li><strong data-i18n="process.s1.t">Konsultasi</strong><span data-i18n="process.s1.d">Ceritakan kebutuhan dan target Anda. Gratis.</span></li>
+          <li><strong data-i18n="process.s2.t">Penawaran</strong><span data-i18n="process.s2.d">Ruang lingkup, estimasi waktu, dan biaya yang jelas.</span></li>
+          <li><strong data-i18n="process.s3.t">Pengembangan</strong><span data-i18n="process.s3.d">Dikerjakan bertahap dengan demo berkala.</span></li>
+          <li><strong data-i18n="process.s4.t">Peluncuran</strong><span data-i18n="process.s4.d">Aplikasi online, disertai serah terima dan panduan.</span></li>
         </ol>
       </div>
     </section>
@@ -89,23 +105,23 @@
     <section id="pesan" class="section order">
       <div class="wrap order-in">
         <div>
-          <h2>Punya ide aplikasi?</h2>
-          <p class="sub">Isi formulir singkat ini. Pesan akan terbuka langsung di WhatsApp kami, tinggal dikirim.</p>
+          <h2 data-i18n="order.title">Punya ide aplikasi?</h2>
+          <p class="sub" data-i18n="order.sub">Isi formulir singkat ini. Pesan akan terbuka langsung di WhatsApp kami, tinggal dikirim.</p>
         </div>
         <form id="order" novalidate>
-          <label>Nama<input name="nama" required autocomplete="name"></label>
-          <label>Jenis aplikasi
+          <label><span data-i18n="order.name">Nama</span><input name="nama" required autocomplete="name"></label>
+          <label><span data-i18n="order.type">Jenis aplikasi</span>
             <select name="jenis">
-              <option>Aplikasi web custom</option>
-              <option>Sistem informasi</option>
-              <option>Website / landing page</option>
-              <option>Lainnya</option>
+              <option value="custom" data-i18n="order.type.custom">Aplikasi web custom</option>
+              <option value="sis" data-i18n="order.type.sis">Sistem informasi</option>
+              <option value="web" data-i18n="order.type.web">Website / landing page</option>
+              <option value="other" data-i18n="order.type.other">Lainnya</option>
             </select>
           </label>
-          <label>Ceritakan kebutuhan Anda<textarea name="pesan" rows="4" required></textarea></label>
-          <p class="err" id="err" role="alert" hidden>Mohon isi nama dan kebutuhan Anda.</p>
+          <label><span data-i18n="order.message">Ceritakan kebutuhan Anda</span><textarea name="pesan" rows="4" required></textarea></label>
+          <p class="err" id="err" role="alert" data-i18n="order.error" hidden>Mohon isi nama dan kebutuhan Anda.</p>
           <div class="cta">
-            <button type="submit" class="btn">Kirim via WhatsApp</button>
+            <button type="submit" class="btn" data-i18n="order.submit">Kirim via WhatsApp</button>
           </div>
         </form>
       </div>
@@ -114,12 +130,12 @@
 
   <footer class="footer">
     <div class="wrap foot-in">
-      <img src="assets/sutriadi.png?v=20261206031659" alt="" width="28" height="28">
-      <p>© <span id="year"></span> <span class="foot-brand">Sutriadi <span class="w">Web</span></span>. Semua hak dilindungi.</p>
+      <img src="assets/sutriadi.png?v=20261206032129" alt="" width="28" height="28">
+      <p>© <span id="year"></span> <span class="foot-brand">Sutriadi <span class="w">Web</span></span>. <span data-i18n="footer.rights">Semua hak dilindungi.</span></p>
       <a href="https://github.com/isutriadi" rel="noopener">GitHub</a>
     </div>
   </footer>
 
-  <script src="app.js?v=20261206031659"></script>
+  <script src="app.js?v=20261206032129"></script>
 </body>
 </html>

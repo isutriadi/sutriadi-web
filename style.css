@@ -28,6 +28,11 @@ h2{font-size:clamp(1.6rem,3.5vw,2.2rem)}
 #menu a{text-decoration:none;color:var(--ink);font-weight:600}
 #menu a:hover{color:var(--rust)}
 #menu a.btn{color:#fff}
+.lang{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.lang button{border:0;background:transparent;font:inherit;font-size:.8rem;font-weight:700;padding:4px 11px;cursor:pointer;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.lang button:not([aria-pressed="true"]):hover{color:var(--rust)}
+html.i18n-wait body{visibility:hidden}
 .nav-toggle{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer}
 
 .btn{display:inline-block;background:var(--rust);color:#fff;border:2px solid var(--rust);padding:12px 22px;border-radius:999px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
