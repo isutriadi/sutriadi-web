@@ -1,5 +1,5 @@
 /* ===== KONFIGURASI — edit bagian ini ===== */
-const ASSET_V = "20261206030935"; // diisi otomatis oleh tools/stamp.py sebelum push
+const ASSET_V = "20261206031035"; // diisi otomatis oleh tools/stamp.py sebelum push
 const CONFIG = {
   whatsapp: "628114550260"        // nomor WhatsApp pemesanan, format internasional tanpa +
 };
@@ -8,14 +8,14 @@ const CONFIG = {
    status: "live" | "dev" | "" (kosong = lencana status disembunyikan)   |   url / repo / play boleh dikosongkan ("" atau dihapus) */
 const APPS = [
   { name: "AKUOI", icon: "assets/apps/akuoi.png", category: "Web", status: "live",
-    desc: "Akun Kotamobagu Terintegrasi. Digunakan di Pemerintah Kota Kotamobagu.",
-    tags: ["Akun Terintegrasi"], url: "", repo: "" },
+    desc: "Akun Kotamobagu Terintegrasi.",
+    tags: ["Web", "Akun Terintegrasi"], url: "", repo: "" },
   { name: "SONIK", icon: "assets/apps/sonik.png", category: "Web", status: "live",
-    desc: "Aplikasi Disposisi Elektronik. Digunakan di Pemerintah Kota Kotamobagu.",
-    tags: ["Disposisi Elektronik"], url: "", repo: "" },
+    desc: "Aplikasi Disposisi Elektronik.",
+    tags: ["Web", "Disposisi Elektronik"], url: "", repo: "" },
   { name: "SIMESPAM", icon: "assets/apps/simespam.png", category: "Web", status: "live",
-    desc: "Aplikasi layanan air. Digunakan di Pemerintah Kota Kotamobagu.",
-    tags: ["Layanan Air"], url: "", repo: "" },
+    desc: "Aplikasi layanan air.",
+    tags: ["Web", "Layanan Air"], url: "", repo: "" },
   { name: "Jago Basisdata", icon: "assets/apps/jago-basisdata.png", category: "Android", status: "",
     desc: "Klien SQL untuk Android.",
     tags: ["Android", "SQL"], url: "", repo: "",
