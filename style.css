@@ -67,6 +67,7 @@ h2{font-size:clamp(1.6rem,3.5vw,2.2rem)}
 .links a:hover{text-decoration:underline}
 .links:empty{display:none}
 .app .pill{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;padding:8px 16px;border-radius:999px;transition:transform .15s,background .15s}
+.app .pill i{font-size:1rem;line-height:1}
 .app .pill:hover{background:var(--rust);transform:translateY(-2px)}
 .empty{color:var(--muted)}
 
