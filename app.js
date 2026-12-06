@@ -1,11 +1,11 @@
 /* ===== KONFIGURASI — edit bagian ini ===== */
-const ASSET_V = "20261122050044"; // diisi otomatis oleh tools/stamp.py sebelum push
+const ASSET_V = "20261206030352"; // diisi otomatis oleh tools/stamp.py sebelum push
 const CONFIG = {
   whatsapp: "628114550260"        // nomor WhatsApp pemesanan, format internasional tanpa +
 };
 
 /* Daftar aplikasi.
-   status: "live" | "dev" | "" (kosong = lencana status disembunyikan)   |   url / repo boleh dikosongkan ("") */
+   status: "live" | "dev" | "" (kosong = lencana status disembunyikan)   |   url / repo / play boleh dikosongkan ("" atau dihapus) */
 const APPS = [
   { name: "AKUOI", icon: "assets/apps/akuoi.png", category: "Pemerintahan", status: "live",
     desc: "Akun Kotamobagu Terintegrasi. Digunakan di Pemerintah Kota Kotamobagu.",
@@ -18,10 +18,12 @@ const APPS = [
     tags: ["Layanan Air", "Pemkot Kotamobagu"], url: "", repo: "" },
   { name: "Jago Basisdata", icon: "assets/apps/jago-basisdata.png", category: "Android", status: "",
     desc: "Klien SQL untuk Android.",
-    tags: ["Android", "SQL"], url: "", repo: "" },
+    tags: ["Android", "SQL"], url: "", repo: "",
+    play: "https://play.google.com/store/apps/details?id=com.sutriadi.dbmaestro" },
   { name: "Jago Kode", icon: "assets/apps/jago-kode.png", category: "Android", status: "",
     desc: "Editor teks dan kode untuk Android.",
-    tags: ["Android", "Editor"], url: "", repo: "" }
+    tags: ["Android", "Editor"], url: "", repo: "",
+    play: "https://play.google.com/store/apps/details?id=com.sutriadi.texteditor" }
 ];
 /* ========================================== */
 
@@ -36,10 +38,22 @@ function el(tag, attrs = {}, ...kids) {
   return n;
 }
 
+function playIcon() {
+  const ns = "http://www.w3.org/2000/svg";
+  const s = document.createElementNS(ns, "svg");
+  s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("width", "18"); s.setAttribute("height", "18"); s.setAttribute("aria-hidden", "true");
+  const p = document.createElementNS(ns, "path");
+  p.setAttribute("d", "M5 3.2v17.6a1 1 0 0 0 1.5.86l14.2-8.8a1 1 0 0 0 0-1.72L6.5 2.34A1 1 0 0 0 5 3.2z");
+  p.setAttribute("fill", "currentColor");
+  s.append(p);
+  return s;
+}
+
 function card(a) {
   const links = el("div", { class: "links" });
   if (a.url) links.append(el("a", { href: a.url, target: "_blank", rel: "noopener" }, "Buka →"));
   if (a.repo) links.append(el("a", { href: a.repo, target: "_blank", rel: "noopener" }, "Kode"));
+  const play = a.play ? el("a", { class: "play", href: a.play, target: "_blank", rel: "noopener", "aria-label": "Lihat " + a.name + " di Google Play" }, playIcon(), el("span", {}, "Lihat di Google Play")) : "";
   const live = a.status === "live";
   const badge = a.status ? el("span", { class: "status " + (live ? "live" : "dev") }, live ? "● Sudah live" : "● Dalam pengembangan") : "";
   return el("article", { class: "app" },
@@ -48,7 +62,8 @@ function card(a) {
     el("h3", {}, a.name),
     el("p", {}, a.desc),
     el("div", { class: "tags" }, a.tags.map(t => el("span", { class: "tag" }, t))),
-    links
+    links,
+    play
   );
 }
 
