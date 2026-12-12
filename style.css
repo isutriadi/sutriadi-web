@@ -112,12 +112,19 @@ input:focus,select:focus,textarea:focus{border-color:var(--yellow);outline:none}
 .footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
 .foot-in{display:flex;align-items:center;gap:12px}
 .foot-in p{margin:0;flex:1}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap}
+.foot-links a{color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap}
+.foot-links a:hover{color:var(--rust);text-decoration:underline}
+.foot-links i{margin-right:4px}
 .foot-brand{font-family:"Merriweather Sans",system-ui,sans-serif;font-weight:700;color:var(--ink)}
 .foot-brand .w{color:var(--rust)}
 
 @media(max-width:780px){
   .hero-in,.order-in{grid-template-columns:1fr}
   .hero-logo{order:-1}
+  .foot-in{flex-wrap:wrap}
+  .foot-in p{flex-basis:calc(100% - 44px)}
+  .foot-links{flex-basis:100%}
   .tool{flex-wrap:wrap}
   .tool-txt{flex-basis:calc(100% - 70px)}
   .tool-go{margin-left:64px}
