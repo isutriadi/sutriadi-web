@@ -1,5 +1,5 @@
 /* ===== KONFIGURASI — edit bagian ini ===== */
-const ASSET_V = "20261206074430"; // diisi otomatis oleh tools/stamp.py sebelum push
+const ASSET_V = "20261212052226"; // diisi otomatis oleh tools/stamp.py sebelum push
 const CONFIG = {
   whatsapp: "628114550260"        // nomor WhatsApp pemesanan, format internasional tanpa +
 };
@@ -18,6 +18,10 @@ const APPS = [
   { key: "jago-kode", name: "Jago Kode", icon: "assets/apps/jago-kode.png", category: "android", status: "", url: "", repo: "",
     play: "https://play.google.com/store/apps/details?id=com.sutriadi.texteditor" }
 ];
+/* Tool kecil (tidak dihitung sebagai aplikasi). Teks: "tool.<key>.name" dan "tool.<key>.desc" di lang/*.json */
+const TOOLS = [
+  { key: "androkey", icon: "fa-solid fa-key", url: "https://androkey.sutriadi.com/" }
+];
 /* ========================================== */
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -29,7 +33,7 @@ let active = "all";
 const LANGS = ["id", "en"];
 const FALLBACK = { // dipakai hanya bila file JSON gagal dimuat
   "cat.all": "Semua", "cat.web": "Web", "cat.android": "Android",
-  "btn.open": "Buka →", "btn.code": "Kode", "btn.download": "Unduh", "btn.play": "Lihat di Google Play",
+  "btn.open": "Buka →", "btn.code": "Kode", "btn.openTool": "Buka tool", "btn.download": "Unduh", "btn.play": "Lihat di Google Play",
   "order.waText": "Halo, saya {name}.\nJenis aplikasi: {type}\n\n{message}"
 };
 let dict = {}, lang = "id";
@@ -74,6 +78,7 @@ async function setLang(l, remember = true) {
   applyStatic();
   buildFilters();
   render();
+  renderTools();
   document.documentElement.classList.remove("i18n-wait");
   if (remember) {
     try { localStorage.setItem("lang", l); } catch (e) {}
@@ -123,6 +128,20 @@ function render() {
   list.forEach(a => grid.append(card(a)));
   empty.hidden = list.length > 0;
   $$(".chip", filters).forEach(c => c.setAttribute("aria-pressed", String(c.dataset.cat === active)));
+}
+
+function renderTools() {
+  const box = $("#tool-list");
+  box.replaceChildren();
+  TOOLS.forEach(x => {
+    const name = t(`tool.${x.key}.name`);
+    box.append(el("article", { class: "tool" },
+      el("div", { class: "tool-ico", "aria-hidden": "true" }, el("i", { class: x.icon })),
+      el("div", { class: "tool-txt" }, el("h3", {}, name), el("p", {}, t(`tool.${x.key}.desc`))),
+      el("a", { class: "tool-go", href: x.url, target: "_blank", rel: "noopener", "aria-label": t("aria.openTool", { name }) },
+        el("span", {}, t("btn.openTool")), el("i", { class: "fa-solid fa-arrow-up-right-from-square", "aria-hidden": "true" }))
+    ));
+  });
 }
 
 function buildFilters() {

@@ -95,5 +95,11 @@
   "app.jago-kode.tags": [
     "Android",
     "Editor"
-  ]
+  ],
+  "tools.title": "Tool Gratis",
+  "tools.sub": "Alat bantu kecil yang bisa langsung dipakai di browser.",
+  "btn.openTool": "Buka tool",
+  "aria.openTool": "Buka {name} di tab baru",
+  "tool.androkey.name": "Pembuat Keystore Android",
+  "tool.androkey.desc": "Buat keystore untuk menandatangani aplikasi Android. Semua diproses di perangkat Anda, tanpa internet."
 }

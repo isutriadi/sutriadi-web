@@ -95,5 +95,11 @@
   "app.jago-kode.tags": [
     "Android",
     "Editor"
-  ]
+  ],
+  "tools.title": "Free Tools",
+  "tools.sub": "Small utilities you can use right in your browser.",
+  "btn.openTool": "Open tool",
+  "aria.openTool": "Open {name} in a new tab",
+  "tool.androkey.name": "Android Keystore Maker",
+  "tool.androkey.desc": "Create a keystore to sign your Android apps. Everything is processed on your device, with no internet needed."
 }
