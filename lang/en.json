@@ -101,5 +101,7 @@
   "btn.openTool": "Open tool",
   "aria.openTool": "Open {name} in a new tab",
   "tool.androkey.name": "Android Keystore Maker",
-  "tool.androkey.desc": "Create a keystore to sign your Android apps. Everything is processed on your device, with no internet needed."
+  "tool.androkey.desc": "Create a keystore to sign your Android apps. Everything is processed on your device, with no internet needed.",
+  "tool.mp4cutter.name": "MP4 Cutter",
+  "tool.mp4cutter.desc": "Trim and split MP4 videos right in your browser. Your video is never uploaded to a server."
 }
