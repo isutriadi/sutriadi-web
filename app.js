@@ -1,5 +1,5 @@
 /* ===== KONFIGURASI — edit bagian ini ===== */
-const ASSET_V = "20261213140814"; // diisi otomatis oleh tools/stamp.py sebelum push
+const ASSET_V = "20261213142223"; // diisi otomatis oleh tools/stamp.py sebelum push
 const CONFIG = {
   whatsapp: "628114550260"        // nomor WhatsApp pemesanan, format internasional tanpa +
 };
