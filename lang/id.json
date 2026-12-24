@@ -103,5 +103,10 @@
   "tool.androkey.name": "Pembuat Keystore Android",
   "tool.androkey.desc": "Buat keystore untuk menandatangani aplikasi Android. Semua diproses di perangkat Anda, tanpa internet.",
   "tool.mp4cutter.name": "MP4 Cutter",
-  "tool.mp4cutter.desc": "Potong dan pisahkan video MP4 langsung di browser. Video tidak diunggah ke server."
+  "tool.mp4cutter.desc": "Potong dan pisahkan video MP4 langsung di browser. Video tidak diunggah ke server.",
+  "cat.os": "Sistem Operasi",
+  "app.ruztpi-os.desc": "Sistem operasi desktop ringan untuk Raspberry Pi 1, berbasis Alpine Linux, dengan Ruztpi Desktop dan 17 aplikasi.",
+  "app.ruztpi-os.tags": [
+    "Sistem Operasi"
+  ]
 }

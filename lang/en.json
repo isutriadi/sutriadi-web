@@ -103,5 +103,10 @@
   "tool.androkey.name": "Android Keystore Maker",
   "tool.androkey.desc": "Create a keystore to sign your Android apps. Everything is processed on your device, with no internet needed.",
   "tool.mp4cutter.name": "MP4 Cutter",
-  "tool.mp4cutter.desc": "Trim and split MP4 videos right in your browser. Your video is never uploaded to a server."
+  "tool.mp4cutter.desc": "Trim and split MP4 videos right in your browser. Your video is never uploaded to a server.",
+  "cat.os": "Operating System",
+  "app.ruztpi-os.desc": "Lightweight desktop operating system for Raspberry Pi 1, built on Alpine Linux, bundled with Ruztpi Desktop and 17 apps.",
+  "app.ruztpi-os.tags": [
+    "Operating System"
+  ]
 }

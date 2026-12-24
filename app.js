@@ -1,11 +1,11 @@
 /* ===== KONFIGURASI — edit bagian ini ===== */
-const ASSET_V = "20261213142515"; // diisi otomatis oleh tools/stamp.py sebelum push
+const ASSET_V = "20261224154855"; // diisi otomatis oleh tools/stamp.py sebelum push
 const CONFIG = {
   whatsapp: "628114550260"        // nomor WhatsApp pemesanan, format internasional tanpa +
 };
 
 /* Daftar aplikasi. Teks (deskripsi, tag) ada di lang/id.json dan lang/en.json dengan kunci "app.<key>.desc" dan "app.<key>.tags".
-   category: "web" | "android"   |   status: "live" | "dev" | "" (kosong = lencana status disembunyikan)
+   category: "web" | "android" | "os"   |   status: "live" | "dev" | "" (kosong = lencana status disembunyikan)
    url / repo / play / download boleh dikosongkan ("" atau dihapus) */
 const APPS = [
   { key: "akuoi", name: "AKUOI", icon: "assets/apps/akuoi.png", category: "web", status: "live", url: "", repo: "" },
@@ -16,7 +16,9 @@ const APPS = [
   { key: "jago-basisdata", name: "Jago Basisdata", icon: "assets/apps/jago-basisdata.png", category: "android", status: "", url: "", repo: "",
     play: "https://play.google.com/store/apps/details?id=com.sutriadi.dbmaestro" },
   { key: "jago-kode", name: "Jago Kode", icon: "assets/apps/jago-kode.png", category: "android", status: "", url: "", repo: "",
-    play: "https://play.google.com/store/apps/details?id=com.sutriadi.texteditor" }
+    play: "https://play.google.com/store/apps/details?id=com.sutriadi.texteditor" },
+  { key: "ruztpi-os", name: "Ruztpi OS", icon: "https://ruztpios.sutriadi.com/ikon/ruztpi-desktop.png", category: "os", status: "",
+    url: "https://ruztpios.sutriadi.com/", repo: "" }
 ];
 /* Tool kecil (tidak dihitung sebagai aplikasi). Teks: "tool.<key>.name" dan "tool.<key>.desc" di lang/*.json */
 const TOOLS = [
@@ -33,7 +35,7 @@ let active = "all";
 /* ===== Bahasa (i18n): teks ada di lang/<kode>.json ===== */
 const LANGS = ["id", "en"];
 const FALLBACK = { // dipakai hanya bila file JSON gagal dimuat
-  "cat.all": "Semua", "cat.web": "Web", "cat.android": "Android",
+  "cat.all": "Semua", "cat.web": "Web", "cat.android": "Android", "cat.os": "Sistem Operasi",
   "btn.open": "Buka →", "btn.code": "Kode", "btn.openTool": "Buka tool", "btn.download": "Unduh", "btn.play": "Lihat di Google Play",
   "order.waText": "Halo, saya {name}.\nJenis aplikasi: {type}\n\n{message}"
 };
@@ -102,6 +104,13 @@ function pill(icon, href, label, aria, download) {
   return el("a", attrs, el("i", { class: icon, "aria-hidden": "true" }), el("span", {}, label));
 }
 
+function iconNode(a) {
+  if (!/\.(png|svg|webp|jpe?g)$/i.test(a.icon || "")) return a.icon || "🧩";
+  const img = el("img", { src: /^https?:/.test(a.icon) ? a.icon : a.icon + "?v=" + ASSET_V, alt: "", width: "56", height: "56", loading: "lazy" });
+  img.addEventListener("error", () => img.replaceWith("🧩"));
+  return img;
+}
+
 function card(a) {
   const links = el("div", { class: "links" });
   if (a.url) links.append(el("a", { href: a.url, target: "_blank", rel: "noopener" }, t("btn.open")));
@@ -112,7 +121,7 @@ function card(a) {
   const badge = a.status ? el("span", { class: "status " + (live ? "live" : "dev") }, t(live ? "status.live" : "status.dev")) : "";
   const tags = dict[`app.${a.key}.tags`] || [];
   return el("article", { class: "app" },
-    el("div", { class: "ico", "aria-hidden": "true" }, /\.(png|svg|webp|jpe?g)$/i.test(a.icon || "") ? el("img", { src: a.icon + "?v=" + ASSET_V, alt: "", width: "56", height: "56", loading: "lazy" }) : (a.icon || "🧩")),
+    el("div", { class: "ico", "aria-hidden": "true" }, iconNode(a)),
     badge,
     el("h3", {}, a.name),
     el("p", {}, t(`app.${a.key}.desc`)),
