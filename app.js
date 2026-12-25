@@ -1,5 +1,5 @@
 /* ===== KONFIGURASI — edit bagian ini ===== */
-const ASSET_V = "20261224154855"; // diisi otomatis oleh tools/stamp.py sebelum push
+const ASSET_V = "20261225050028"; // diisi otomatis oleh tools/stamp.py sebelum push
 const CONFIG = {
   whatsapp: "628114550260"        // nomor WhatsApp pemesanan, format internasional tanpa +
 };
@@ -36,7 +36,7 @@ let active = "all";
 const LANGS = ["id", "en"];
 const FALLBACK = { // dipakai hanya bila file JSON gagal dimuat
   "cat.all": "Semua", "cat.web": "Web", "cat.android": "Android", "cat.os": "Sistem Operasi",
-  "btn.open": "Buka →", "btn.code": "Kode", "btn.openTool": "Buka tool", "btn.download": "Unduh", "btn.play": "Lihat di Google Play",
+  "btn.open": "Buka", "btn.code": "Kode", "btn.openTool": "Buka tool", "btn.download": "Unduh", "btn.play": "Lihat di Google Play",
   "order.waText": "Halo, saya {name}.\nJenis aplikasi: {type}\n\n{message}"
 };
 let dict = {}, lang = "id";
@@ -113,8 +113,8 @@ function iconNode(a) {
 
 function card(a) {
   const links = el("div", { class: "links" });
-  if (a.url) links.append(el("a", { href: a.url, target: "_blank", rel: "noopener" }, t("btn.open")));
   if (a.repo) links.append(el("a", { href: a.repo, target: "_blank", rel: "noopener" }, t("btn.code")));
+  const open = a.url ? pill("fa-solid fa-globe", a.url, t("btn.open"), t("aria.open", { name: a.name })) : "";
   const dl = a.download ? pill("fa-solid fa-download", a.download, t("btn.download"), t("aria.download", { name: a.name }), true) : "";
   const play = a.play ? pill("fa-brands fa-google-play", a.play, t("btn.play"), t("aria.play", { name: a.name })) : "";
   const live = a.status === "live";
@@ -127,6 +127,7 @@ function card(a) {
     el("p", {}, t(`app.${a.key}.desc`)),
     el("div", { class: "tags" }, tags.map(x => el("span", { class: "tag" }, x))),
     links,
+    open,
     dl,
     play
   );

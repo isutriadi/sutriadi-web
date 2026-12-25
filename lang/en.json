@@ -28,7 +28,7 @@
   "cat.android": "Android",
   "status.live": "● Live",
   "status.dev": "● In development",
-  "btn.open": "Open →",
+  "btn.open": "Open",
   "btn.code": "Code",
   "btn.download": "Download",
   "aria.download": "Download {name} (APK)",
@@ -108,5 +108,6 @@
   "app.ruztpi-os.desc": "Lightweight desktop operating system for Raspberry Pi 1, built on Alpine Linux, bundled with Ruztpi Desktop and 17 apps.",
   "app.ruztpi-os.tags": [
     "Operating System"
-  ]
+  ],
+  "aria.open": "Open {name} in a new tab"
 }

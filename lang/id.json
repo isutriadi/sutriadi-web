@@ -28,7 +28,7 @@
   "cat.android": "Android",
   "status.live": "● Sudah live",
   "status.dev": "● Dalam pengembangan",
-  "btn.open": "Buka →",
+  "btn.open": "Buka",
   "btn.code": "Kode",
   "btn.download": "Unduh",
   "aria.download": "Unduh {name} (APK)",
@@ -108,5 +108,6 @@
   "app.ruztpi-os.desc": "Sistem operasi desktop ringan untuk Raspberry Pi 1, berbasis Alpine Linux, dengan Ruztpi Desktop dan 17 aplikasi.",
   "app.ruztpi-os.tags": [
     "Sistem Operasi"
-  ]
+  ],
+  "aria.open": "Buka {name} di tab baru"
 }
