@@ -109,5 +109,7 @@
   "app.ruztpi-os.tags": [
     "Operating System"
   ],
-  "aria.open": "Open {name} in a new tab"
+  "aria.open": "Open {name} in a new tab",
+  "tool.random-password.name": "Random Password Generator",
+  "tool.random-password.desc": "Generate strong passwords with customizable letters, numbers, symbols, prefixes, and suffixes. Everything runs in your browser; passwords are never sent to a server."
 }
