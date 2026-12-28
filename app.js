@@ -1,5 +1,5 @@
 /* ===== KONFIGURASI — edit bagian ini ===== */
-const ASSET_V = "20261225050028"; // diisi otomatis oleh tools/stamp.py sebelum push
+const ASSET_V = "20261228220000"; // diisi otomatis oleh tools/stamp.py sebelum push
 const CONFIG = {
   whatsapp: "628114550260"        // nomor WhatsApp pemesanan, format internasional tanpa +
 };
@@ -23,7 +23,8 @@ const APPS = [
 /* Tool kecil (tidak dihitung sebagai aplikasi). Teks: "tool.<key>.name" dan "tool.<key>.desc" di lang/*.json */
 const TOOLS = [
   { key: "androkey", icon: "fa-solid fa-key", url: "https://androkey.sutriadi.com/" },
-  { key: "mp4cutter", icon: "fa-solid fa-scissors", url: "https://mp4cutter.sutriadi.com/" }
+  { key: "mp4cutter", icon: "fa-solid fa-scissors", url: "https://mp4cutter.sutriadi.com/" },
+  { key: "random-password", icon: "fa-solid fa-key", url: "https://random.sutriadi.com/" }
 ];
 /* ========================================== */
 
