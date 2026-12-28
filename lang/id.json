@@ -109,5 +109,7 @@
   "app.ruztpi-os.tags": [
     "Sistem Operasi"
   ],
-  "aria.open": "Buka {name} di tab baru"
+  "aria.open": "Buka {name} di tab baru",
+  "tool.random-password.name": "Generator Kata Sandi Acak",
+  "tool.random-password.desc": "Buat beberapa kata sandi kuat dengan pilihan huruf, angka, simbol, awalan, dan akhiran. Dibuat langsung di browser tanpa mengirim kata sandi ke server."
 }
